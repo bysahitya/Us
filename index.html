@@ -1,0 +1,1959 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>तिमी </title>
+  <meta name="description" content="A romantic keepsake of our favorite moments, love notes in English and Nepali, and a soundtrack just for us." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=Noto+Sans+Devanagari:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg: #07050A;
+      --bg-deep: #0C0811;
+      --glass: rgba(24, 16, 30, 0.58);
+      --glass-strong: rgba(30, 19, 37, 0.78);
+      --ink: #FDF4F7;
+      --muted: #CBB6C4;
+      --soft: #8B7284;
+      --rose: #FF6B93;
+      --rose-glow: #FF94B2;
+      --violet: #9D6BFF;
+      --gold: #F2C98A;
+      --border: rgba(255, 255, 255, 0.1);
+      --border-glow: rgba(255, 148, 178, 0.35);
+      --shadow-luxury: 0 30px 70px rgba(0, 0, 0, 0.75);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', sans-serif;
+      background-color: var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .scroll-meter {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 0%;
+      height: 3px;
+      background: linear-gradient(90deg, var(--rose), var(--gold), var(--violet));
+      z-index: 95;
+      box-shadow: 0 0 14px rgba(255, 107, 147, 0.65);
+      transition: width 0.08s linear;
+      pointer-events: none;
+    }
+
+    #star-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .rose-rain-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 75;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .falling-rose {
+      position: fixed;
+      top: -48px;
+      left: 0;
+      user-select: none;
+      pointer-events: none;
+      will-change: transform, opacity;
+      filter: drop-shadow(0 8px 16px rgba(255, 77, 125, 0.35));
+      animation: roseFall var(--fall-duration, 4.2s) linear forwards;
+    }
+
+    @keyframes roseFall {
+      0% {
+        transform: translate3d(0, -40px, 0) rotate(0deg) scale(var(--rose-scale, 1));
+        opacity: 0;
+      }
+      10% {
+        opacity: 1;
+      }
+      50% {
+        transform: translate3d(var(--sway-mid, 36px), 48vh, 0) rotate(185deg) scale(var(--rose-scale, 1));
+        opacity: 0.96;
+      }
+      88% {
+        opacity: 0.9;
+      }
+      100% {
+        transform: translate3d(var(--sway-end, -28px), 106vh, 0) rotate(360deg) scale(var(--rose-scale, 1));
+        opacity: 0;
+      }
+    }
+
+    .aurora-orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(110px);
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.45;
+      animation: driftOrb 18s ease-in-out infinite alternate;
+    }
+
+    .orb-1 {
+      width: 540px;
+      height: 540px;
+      background: radial-gradient(circle, rgba(255, 107, 147, 0.35), transparent 70%);
+      top: -120px;
+      left: -100px;
+    }
+
+    .orb-2 {
+      width: 620px;
+      height: 620px;
+      background: radial-gradient(circle, rgba(157, 107, 255, 0.25), transparent 70%);
+      bottom: -160px;
+      right: -120px;
+      animation-delay: -6s;
+    }
+
+    .orb-3 {
+      width: 420px;
+      height: 420px;
+      background: radial-gradient(circle, rgba(242, 201, 138, 0.16), transparent 70%);
+      top: 42%;
+      left: 52%;
+      transform: translate(-50%, -50%);
+      animation-delay: -11s;
+    }
+
+    @keyframes driftOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(40px, -35px) scale(1.12); }
+    }
+
+    .cursor-aura {
+      position: fixed;
+      width: 340px;
+      height: 340px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 107, 147, 0.12), transparent 68%);
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      z-index: 1;
+      transition: opacity 0.3s ease;
+    }
+
+    .whisper-toast {
+      position: fixed;
+      top: 84px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-12px);
+      z-index: 90;
+      padding: 11px 26px;
+      border-radius: 999px;
+      background: rgba(20, 12, 26, 0.94);
+      backdrop-filter: blur(18px);
+      border: 1px solid var(--border-glow);
+      color: var(--ink);
+      font-family: 'Cormorant Garamond', 'Noto Sans Devanagari', serif;
+      font-style: italic;
+      font-size: 1.24rem;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      max-width: min(92vw, 720px);
+      text-align: center;
+    }
+
+    .whisper-toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .nav-shell {
+      position: fixed;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 50;
+      width: min(92vw, 760px);
+      padding: 10px 22px;
+      border-radius: 999px;
+      background: rgba(16, 10, 21, 0.76);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid var(--border);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      font-family: 'Cormorant Garamond', 'Noto Sans Devanagari', serif;
+      font-style: italic;
+      font-size: 1.55rem;
+      font-weight: 600;
+      background: linear-gradient(120deg, #FFFFFF, var(--rose-glow), var(--gold));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .nav-links a {
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.25s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--rose-glow);
+    }
+
+    .live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(242, 201, 138, 0.1);
+      border: 1px solid rgba(242, 201, 138, 0.26);
+    }
+
+    .live-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 10px var(--gold);
+      animation: pulseGlow 2s infinite;
+    }
+
+    .menu-toggle {
+      display: none;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--border-glow);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--ink);
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+
+    .mobile-drawer {
+      position: fixed;
+      top: 78px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 49;
+      width: min(90vw, 420px);
+      padding: 16px 20px;
+      border-radius: 22px;
+      background: rgba(18, 11, 24, 0.94);
+      backdrop-filter: blur(22px);
+      border: 1px solid var(--border-glow);
+      box-shadow: var(--shadow-luxury);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      text-align: center;
+    }
+
+    .mobile-drawer a {
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 0.9rem;
+      letter-spacing: 0.08em;
+      padding: 6px 0;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.8); }
+    }
+
+    .hero {
+      position: relative;
+      z-index: 2;
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 138px 28px 80px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      align-items: center;
+      gap: 54px;
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 11px;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--rose-glow);
+      margin-bottom: 20px;
+    }
+
+    .hero-kicker::before {
+      content: "";
+      width: 28px;
+      height: 1px;
+      background: linear-gradient(90deg, var(--rose), transparent);
+    }
+
+    .hero h1 {
+      font-family: 'Cormorant Garamond', 'Noto Sans Devanagari', serif;
+      font-size: clamp(3rem, 5.8vw, 5.2rem);
+      font-weight: 400;
+      line-height: 1.02;
+      letter-spacing: -0.02em;
+      margin-bottom: 22px;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      font-weight: 500;
+      background: linear-gradient(125deg, var(--rose-glow) 15%, var(--gold) 85%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-lead {
+      max-width: 540px;
+      font-size: 1.04rem;
+      color: var(--muted);
+      margin-bottom: 34px;
+    }
+
+    .time-vault {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(68px, 1fr));
+      gap: 12px;
+      max-width: 440px;
+      margin-bottom: 32px;
+    }
+
+    .time-cell {
+      padding: 14px 10px;
+      border-radius: 16px;
+      background: var(--glass);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      text-align: center;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    .time-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.85rem;
+      font-weight: 600;
+      line-height: 1;
+      color: var(--ink);
+    }
+
+    .time-label {
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--soft);
+      margin-top: 5px;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-luxe {
+      padding: 13px 26px;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(135deg, var(--rose), #C43B64);
+      color: #FFFFFF;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: 0 12px 32px rgba(255, 107, 147, 0.35);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .btn-luxe:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 18px 40px rgba(255, 107, 147, 0.5);
+    }
+
+    .btn-ghost {
+      padding: 13px 22px;
+      border-radius: 999px;
+      border: 1px solid var(--border-glow);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--ink);
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.25s ease, border-color 0.25s ease;
+    }
+
+    .btn-ghost:hover {
+      background: rgba(255, 107, 147, 0.12);
+      border-color: var(--rose-glow);
+    }
+
+    .btn-rose {
+      padding: 13px 22px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 148, 178, 0.45);
+      background: linear-gradient(135deg, rgba(255, 107, 147, 0.24), rgba(242, 201, 138, 0.14));
+      color: var(--ink);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 10px 26px rgba(255, 107, 147, 0.2);
+      transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+    }
+
+    .btn-rose:hover {
+      transform: translateY(-2px);
+      background: linear-gradient(135deg, rgba(255, 107, 147, 0.36), rgba(242, 201, 138, 0.22));
+      border-color: var(--rose-glow);
+    }
+
+    .hero-stage {
+      position: relative;
+      height: 470px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      perspective: 1400px;
+    }
+
+    .stage-ring {
+      position: absolute;
+      width: 390px;
+      height: 390px;
+      border-radius: 50%;
+      border: 1px dashed rgba(255, 148, 178, 0.22);
+      animation: spinSlow 45s linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes spinSlow {
+      to { transform: rotate(360deg); }
+    }
+
+    .spotlight-frame {
+      position: relative;
+      width: 320px;
+      height: 410px;
+      border-radius: 24px;
+      padding: 12px;
+      background: linear-gradient(155deg, rgba(42, 26, 52, 0.85), rgba(16, 10, 22, 0.92));
+      border: 1px solid var(--border-glow);
+      box-shadow: var(--shadow-luxury);
+      cursor: pointer;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+
+    .spotlight-frame::after {
+      content: "";
+      position: absolute;
+      inset: -1px;
+      border-radius: 24px;
+      background: linear-gradient(135deg, rgba(255, 148, 178, 0.35), transparent 45%, rgba(242, 201, 138, 0.3));
+      z-index: -1;
+    }
+
+    .spotlight-img-wrap {
+      width: 100%;
+      height: 315px;
+      border-radius: 16px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .spotlight-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.8s ease, opacity 0.4s ease;
+    }
+
+    .spotlight-frame:hover .spotlight-img-wrap img {
+      transform: scale(1.06);
+    }
+
+    .spotlight-caption {
+      padding: 14px 6px 4px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .spotlight-caption span:first-child {
+      font-family: 'Caveat', 'Noto Sans Devanagari', cursive;
+      font-size: 1.5rem;
+      color: var(--ink);
+    }
+
+    .spotlight-caption span:last-child {
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      flex-shrink: 0;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 660px;
+      margin: 0 auto 44px;
+    }
+
+    .section-eyebrow {
+      font-size: 11px;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+
+    .section-header h2 {
+      font-family: 'Cormorant Garamond', 'Noto Sans Devanagari', serif;
+      font-size: clamp(2.2rem, 4.5vw, 3.4rem);
+      font-weight: 400;
+      line-height: 1.1;
+      margin-bottom: 12px;
+    }
+
+    .section-header p {
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    .gallery-section {
+      position: relative;
+      z-index: 2;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 40px 28px 90px;
+    }
+
+    .gallery-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 42px;
+    }
+
+    .chip-btn {
+      padding: 9px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--glass);
+      backdrop-filter: blur(12px);
+      color: var(--muted);
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .chip-btn:hover {
+      border-color: var(--rose-glow);
+      color: var(--ink);
+    }
+
+    .chip-btn.active {
+      background: linear-gradient(135deg, var(--rose), var(--violet));
+      border-color: transparent;
+      color: #FFFFFF;
+      box-shadow: 0 8px 24px rgba(255, 107, 147, 0.32);
+    }
+
+    .chip-btn.gold-action {
+      border-color: rgba(242, 201, 138, 0.35);
+      color: var(--gold);
+    }
+
+    .art-bento {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      grid-auto-rows: 230px;
+      gap: 22px;
+    }
+
+    .art-tile {
+      position: relative;
+      border-radius: 22px;
+      overflow: hidden;
+      background: var(--glass-strong);
+      border: 1px solid var(--border);
+      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.5);
+      cursor: pointer;
+      grid-column: span 4;
+      grid-row: span 1;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .art-tile.span-tall {
+      grid-column: span 4;
+      grid-row: span 2;
+    }
+
+    .art-tile.span-wide {
+      grid-column: span 6;
+      grid-row: span 2;
+    }
+
+    .art-tile.span-feature {
+      grid-column: span 6;
+      grid-row: span 1;
+    }
+
+    .art-tile:hover {
+      transform: translateY(-6px) scale(1.01);
+      border-color: var(--border-glow);
+      box-shadow: 0 28px 64px rgba(0, 0, 0, 0.72);
+      z-index: 4;
+    }
+
+    .art-tile img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), filter 0.45s ease;
+    }
+
+    .art-tile:hover img {
+      transform: scale(1.07);
+    }
+
+    .art-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(7, 5, 10, 0.12) 0%,
+        rgba(7, 5, 10, 0.25) 45%,
+        rgba(7, 5, 10, 0.92) 100%
+      );
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .art-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .art-pill {
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: rgba(12, 8, 17, 0.68);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--rose-glow);
+    }
+
+    .art-expand {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(12, 8, 17, 0.72);
+      color: var(--ink);
+      font-size: 0.85rem;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .art-expand:hover {
+      background: var(--rose);
+      transform: scale(1.1);
+    }
+
+    .art-bottom {
+      transform: translateY(8px);
+      transition: transform 0.35s ease;
+    }
+
+    .art-tile:hover .art-bottom {
+      transform: translateY(0);
+    }
+
+    .art-title {
+      font-family: 'Caveat', 'Noto Sans Devanagari', cursive;
+      font-size: 1.75rem;
+      font-weight: 600;
+      line-height: 1.1;
+      color: #FFFFFF;
+    }
+
+    .art-whisper {
+      font-size: 0.84rem;
+      color: #E6D5DF;
+      margin-top: 6px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      opacity: 0.9;
+    }
+
+    .whisper-vault {
+      position: relative;
+      z-index: 2;
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 20px 28px 90px;
+    }
+
+    .vault-glass {
+      position: relative;
+      border-radius: 28px;
+      padding: 48px 36px;
+      background: linear-gradient(155deg, rgba(34, 21, 44, 0.78), rgba(15, 10, 20, 0.9));
+      backdrop-filter: blur(22px);
+      border: 1px solid var(--border-glow);
+      box-shadow: var(--shadow-luxury);
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .vault-glass::before {
+      content: "“";
+      position: absolute;
+      top: -18px;
+      left: 26px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 8rem;
+      color: rgba(255, 148, 178, 0.1);
+      pointer-events: none;
+    }
+
+    .vault-tag {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: rgba(255, 107, 147, 0.14);
+      border: 1px solid rgba(255, 107, 147, 0.3);
+      color: var(--rose-glow);
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .vault-quote {
+      font-family: 'Cormorant Garamond', 'Noto Sans Devanagari', serif;
+      font-style: italic;
+      font-size: clamp(1.55rem, 3.4vw, 2.25rem);
+      line-height: 1.38;
+      color: var(--ink);
+      min-height: 92px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 28px;
+      transition: opacity 0.25s ease;
+    }
+
+    .vault-actions {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .letter-stage {
+      position: relative;
+      z-index: 2;
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 10px 28px 64px;
+      text-align: center;
+    }
+
+    .envelope-luxury {
+      width: 100%;
+      max-width: 500px;
+      padding: 52px 34px;
+      border-radius: 26px;
+      background: linear-gradient(155deg, rgba(38, 22, 46, 0.85), rgba(14, 9, 19, 0.94));
+      border: 1px solid var(--border-glow);
+      box-shadow: var(--shadow-luxury);
+      cursor: pointer;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .envelope-luxury:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 36px 80px rgba(255, 107, 147, 0.2);
+    }
+
+    .seal-emblem {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #FF9EBA, #B82E58);
+      color: #FFFFFF;
+      font-size: 1.55rem;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 12px 30px rgba(255, 107, 147, 0.42);
+    }
+
+    .envelope-luxury h3 {
+      font-family: 'Cormorant Garamond', 'Noto Sans Devanagari', serif;
+      font-size: 2rem;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .envelope-luxury span {
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .letter-manuscript {
+      background: linear-gradient(165deg, rgba(32, 20, 40, 0.9), rgba(14, 9, 19, 0.96));
+      backdrop-filter: blur(22px);
+      border: 1px solid var(--border-glow);
+      border-radius: 26px;
+      padding: 46px 42px;
+      text-align: left;
+      box-shadow: var(--shadow-luxury);
+      animation: fadeRise 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes fadeRise {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .manuscript-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 14px;
+      margin-bottom: 24px;
+    }
+
+    .manuscript-head span {
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .manuscript-head button {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .letter-manuscript h2 {
+      font-family: 'Cormorant Garamond', 'Noto Sans Devanagari', serif;
+      font-size: 2.5rem;
+      font-weight: 400;
+      margin-bottom: 20px;
+      color: var(--ink);
+    }
+
+    .manuscript-body p {
+      color: #E8D6E2;
+      font-size: 1.02rem;
+      margin-bottom: 18px;
+    }
+
+    .manuscript-sign {
+      margin-top: 28px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .manuscript-sign p {
+      font-family: 'Caveat', 'Noto Sans Devanagari', cursive;
+      font-size: 2.2rem;
+      color: var(--rose-glow);
+    }
+
+    .site-footer {
+      position: relative;
+      z-index: 2;
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 20px 28px 115px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      border-top: 1px solid var(--border);
+      color: var(--soft);
+      font-size: 0.85rem;
+    }
+
+    .site-footer span em {
+      font-family: 'Cormorant Garamond', 'Noto Sans Devanagari', serif;
+      font-style: italic;
+      color: var(--rose-glow);
+      font-size: 1.05rem;
+    }
+
+    .audio-capsule {
+      position: fixed;
+      left: 24px;
+      bottom: 24px;
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 16px 10px 10px;
+      border-radius: 999px;
+      background: rgba(18, 11, 24, 0.86);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--border-glow);
+      box-shadow: 0 20px 46px rgba(0, 0, 0, 0.7);
+    }
+
+    .record-disc {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--gold) 0 4px, #0D0812 5px 9px, #2A1936 10px 15px, #0D0812 16px 20px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      animation: spinSlow 6s linear infinite;
+      animation-play-state: paused;
+      flex-shrink: 0;
+    }
+
+    .audio-capsule.playing .record-disc {
+      animation-play-state: running;
+    }
+
+    .capsule-meta {
+      display: flex;
+      flex-direction: column;
+      max-width: 155px;
+    }
+
+    .capsule-state {
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--rose-glow);
+    }
+
+    .capsule-title {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .capsule-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: none;
+      background: linear-gradient(135deg, var(--rose), var(--violet));
+      color: #FFFFFF;
+      font-size: 0.82rem;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      box-shadow: 0 6px 18px rgba(255, 107, 147, 0.4);
+      transition: transform 0.2s ease;
+    }
+
+    .capsule-btn:hover {
+      transform: scale(1.08);
+    }
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(5, 3, 8, 0.94);
+      backdrop-filter: blur(18px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .lightbox-box {
+      max-width: 880px;
+      width: 100%;
+      border-radius: 24px;
+      overflow: hidden;
+      background: #130C1A;
+      border: 1px solid var(--border-glow);
+      box-shadow: var(--shadow-luxury);
+    }
+
+    .lightbox-media {
+      background: #07040A;
+      max-height: 68vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lightbox-media img {
+      max-width: 100%;
+      max-height: 68vh;
+      object-fit: contain;
+    }
+
+    .lightbox-bar {
+      padding: 20px 26px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .lightbox-bar h4 {
+      font-family: 'Caveat', 'Noto Sans Devanagari', cursive;
+      font-size: 1.9rem;
+      color: var(--ink);
+      line-height: 1.15;
+    }
+
+    .lightbox-bar p {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-top: 4px;
+    }
+
+    .lb-controls {
+      display: flex;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 960px) {
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding-top: 120px;
+      }
+
+      .hero-kicker {
+        justify-content: center;
+      }
+
+      .hero-lead,
+      .time-vault {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .hero-cta-row {
+        justify-content: center;
+      }
+
+      .art-bento {
+        grid-template-columns: repeat(6, 1fr);
+      }
+
+      .art-tile,
+      .art-tile.span-tall,
+      .art-tile.span-wide,
+      .art-tile.span-feature {
+        grid-column: span 3;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .nav-links,
+      .live-badge {
+        display: none;
+      }
+
+      .menu-toggle {
+        display: grid;
+        place-items: center;
+      }
+
+      .art-bento {
+        grid-template-columns: 1fr;
+        grid-auto-rows: 290px;
+      }
+
+      .art-tile,
+      .art-tile.span-tall,
+      .art-tile.span-wide,
+      .art-tile.span-feature {
+        grid-column: span 1;
+        grid-row: span 1;
+      }
+
+      .letter-manuscript {
+        padding: 30px 22px;
+      }
+
+      .lightbox-bar {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .site-footer {
+        justify-content: center;
+        text-align: center;
+        padding-bottom: 110px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="scroll-meter" class="scroll-meter" aria-hidden="true"></div>
+  <audio id="bg-audio" loop preload="auto" playsinline></audio>
+  <div id="rose-rain-layer" class="rose-rain-layer" aria-hidden="true"></div>
+
+  <canvas id="star-canvas" aria-hidden="true"></canvas>
+  <div class="aurora-orb orb-1" aria-hidden="true"></div>
+  <div class="aurora-orb orb-2" aria-hidden="true"></div>
+  <div class="aurora-orb orb-3" aria-hidden="true"></div>
+  <div id="cursor-aura" class="cursor-aura" aria-hidden="true"></div>
+  <div id="whisper-toast" class="whisper-toast" role="status" aria-live="polite"></div>
+
+  <nav class="nav-shell">
+    <a href="#" class="brand"><I>Us-Unscripted</I></a>
+    <div class="nav-links">
+      <a href="#gallery">Gallery</a>
+      <a href="#whispers">Love Notes</a>
+      <a href="#letter">Letter</a>
+    </div>
+    <span class="live-badge"><span class="live-dot"></span> Forever Us</span>
+    <button id="menu-toggle" class="menu-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false">☰</button>
+  </nav>
+
+  <div id="mobile-drawer" class="mobile-drawer hidden">
+    <a href="#gallery">Gallery ·</a>
+    <a href="#whispers">Love Notes · </a>
+    <a href="#letter">Letter · </a>
+  </div>
+
+  <header class="hero">
+    <div>
+      <div class="hero-kicker">मायाको संसार · Every Heartbeat</div>
+      <h1>Every Universe Leads Me Back To <em id="her-name">You</em></h1>
+      <p id="hero-lead" class="hero-lead">
+        संसारभरिको भीडमा पनि मेरो मनले तिमीलाई नै रोज्छ — loving you in every quiet glance, every shared smile, and every heartbeat between us.
+      </p>
+
+      <div class="time-vault" aria-label="Time together counter">
+        <div class="time-cell">
+          <div id="t-days" class="time-num">1013</div>
+          <div class="time-label">Days</div>
+        </div>
+        <div class="time-cell">
+          <div id="t-hours" class="time-num">0</div>
+          <div class="time-label">Hours</div>
+        </div>
+        <div class="time-cell">
+          <div id="t-mins" class="time-num">0</div>
+          <div class="time-label">Minutes</div>
+        </div>
+        <div class="time-cell">
+          <div id="t-secs" class="time-num">0</div>
+          <div class="time-label">Seconds</div>
+        </div>
+      </div>
+
+      <div class="hero-cta-row">
+        <a href="#gallery" class="btn-luxe">Our Favorite Frames ♥</a>
+        <button id="hero-lyric-btn" class="btn-ghost" type="button">A Love Line For You ✦</button>
+        <button id="flowers-btn" class="btn-rose" type="button">Flowers for you 🌹</button>
+      </div>
+    </div>
+
+    <div class="hero-stage">
+      <div class="stage-ring" aria-hidden="true"></div>
+      <div id="spotlight-card" class="spotlight-frame" title="Tap to cycle frame">
+        <div class="spotlight-img-wrap">
+          <img id="spotlight-img" src="" alt="Featured frame" />
+        </div>
+        <div class="spotlight-caption">
+          <span id="spotlight-title">मेरो मुटुको धड्कन</span>
+          <span>Tap ♥</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="gallery" class="gallery-section">
+    <div class="section-header">
+      <div class="section-eyebrow">मायाको सँगालो · Kept Close</div>
+      <h2>Every Frame Holds You</h2>
+      <p>Every look, every smile, every tender second I never want to lose.</p>
+    </div>
+
+    <div class="gallery-controls">
+      <div id="filter-bar" style="display:flex; flex-wrap:wrap; gap:8px; justify-content:center;"></div>
+      <button id="shuffle-grid-btn" class="chip-btn gold-action" type="button">Shuffle Mosaic ↻</button>
+    </div>
+
+    <div id="art-bento" class="art-bento"></div>
+  </main>
+
+  <section id="whispers" class="whisper-vault" aria-label="Romantic bilingual quotes">
+    <div class="section-header">
+      <div class="section-eyebrow">English & नेपाली · From My Heart</div>
+      <h2>How Much I Love You</h2>
+    </div>
+
+    <div class="vault-glass">
+      <span id="note-tag" class="vault-tag">Love Note</span>
+      <p id="note-quote" class="vault-quote"></p>
+      <div class="vault-actions">
+        <button id="prev-note-btn" class="chip-btn" type="button">← Previous</button>
+        <button id="shuffle-note-btn" class="btn-luxe" type="button">Another Love Note ♥</button>
+        <button id="next-note-btn" class="chip-btn" type="button">Next →</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="letter" class="letter-stage" aria-label="Love letter">
+    <button id="open-letter-btn" class="envelope-luxury" type="button">
+      <div class="seal-emblem">♥</div>
+      <h3>तिम्रो लागि मायाको चिठी</h3>
+      <span>Tap the wax seal to read my heart</span>
+    </button>
+
+    <article id="letter-card" class="letter-manuscript hidden">
+      <div class="manuscript-head">
+        <span>Written With All My Love</span>
+        <button id="close-letter-btn" type="button">Seal again ✕</button>
+      </div>
+      <h2 id="letter-title"></h2>
+      <div id="letter-body" class="manuscript-body"></div>
+      <div class="manuscript-sign">
+        <p id="letter-signoff"></p>
+        <span style="color: var(--gold); font-size: 1.35rem;">♥</span>
+      </div>
+    </article>
+  </section>
+
+  <footer class="site-footer">
+    <span>Made with endless love — <em>सधैँ तिम्रै, सधैँ तिमीसँगै ♥</em></span>
+    <button id="back-to-top-btn" class="chip-btn" type="button">Back to Top ↑</button>
+  </footer>
+
+  <aside id="audio-capsule" class="audio-capsule" aria-label="Soundtrack controller">
+    <div class="record-disc" aria-hidden="true"></div>
+    <div class="capsule-meta">
+      <span id="capsule-state" class="capsule-state">Soundtrack</span>
+      <span id="capsule-title" class="capsule-title">Our Song</span>
+    </div>
+    <button id="music-toggle-btn" class="capsule-btn" type="button" aria-label="Play or pause soundtrack">
+      <span id="music-icon">▶</span>
+    </button>
+  </aside>
+
+  <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true">
+    <div class="lightbox-box">
+      <div class="lightbox-media">
+        <img id="lightbox-img" src="" alt="" />
+      </div>
+      <div class="lightbox-bar">
+        <div>
+          <h4 id="lightbox-title"></h4>
+          <p id="lightbox-note"></p>
+        </div>
+        <div class="lb-controls">
+          <button id="lb-prev" class="chip-btn" type="button">← Prev</button>
+          <button id="lb-next" class="chip-btn" type="button">Next →</button>
+          <button id="lb-close" class="chip-btn" type="button">Close ✕</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const coupleConfig = {
+      herName: "You",
+      startDate: "2024-02-11T00:00:00",
+      // Put your downloaded audio file in the same folder as index.html (e.g. ./music.mp3)
+      localAudioFile: "./music.mp3",
+      songTitle: "Our Song",
+      songLyric: "“तिमी मेरो जीवनको सबैभन्दा सुन्दर गीत हौ — Falling in love with you was the easiest magic my heart ever knew.”",
+      letterTitle: "मेरो प्राण, मेरो माया · My Love",
+      letterBody: [
+        "तिमीलाई कति धेरै माया गर्छु भनेर शब्दमा भन्न कहिल्यै पुग्दैन। Loving you feels like coming home to the warmest light after the longest winter.",
+        "Every single day with you makes my heart fuller—तिमी हाँस्दा मेरो संसार झिलिमिली हुन्छ र तिमी साथ हुँदा हरेक डर हराउँछ।",
+        "I love who I am when I love you, and I want to keep loving you through every season, every dream, and every tomorrow we build together."
+      ],
+      letterSignOff: "सधैँभरि तिम्रै · Yours, completely and forever"
+    };
+
+    function optimizeImageUrl(url) {
+      if (!url || !url.includes("res.cloudinary.com") || !url.includes("/image/upload/")) {
+        return url;
+      }
+      if (url.includes("/image/upload/f_auto")) {
+        return url;
+      }
+      return url.replace("/image/upload/", "/image/upload/f_auto,q_auto/");
+    }
+
+    const memoriesData = [
+      {
+        caption: "तिम्रो मुस्कान · My Favorite View",
+        tag: "Devotion",
+        location: "Heart's Center",
+        note: "तिम्रो एक मुस्कानले मेरो सारा दिन मायामय बनाइदिन्छ — I fall for you all over again every time you smile.",
+        image: "https://res.cloudinary.com/lyqmfktl/image/upload/v1795948854/WhatsApp_Image_2026-11-29_at_16.20.40.jpg",
+        layout: "span-wide"
+      },
+      {
+        caption: "तिम्रो साथ · Golden Hour Love",
+        tag: "Romance",
+        location: "Sunset With You",
+        note: "तिमी साथ हुँदा साँझको हरेक रङ अझै मायालु लाग्छ; you are the best view in every sky.",
+        image: "https://res.cloudinary.com/lyqmfktl/image/upload/v1795948853/WhatsApp_Image_2026-11-29_at_16.20.40_1.jpg",
+        layout: "span-tall"
+      },
+      {
+        caption: "तिमीसँगै खुसी · Pure Love",
+        tag: "Us",
+        location: "My Happy Place",
+        note: "तिमीसँग हाँस्न पाउनु नै मेरो जीवनको सबैभन्दा प्यारो उपहार हो — loving you makes joy effortless.",
+        image: "https://res.cloudinary.com/lyqmfktl/image/upload/v1795948853/WhatsApp_Image_2026-11-29_at_16.20.39.jpg",
+        layout: "span-tall"
+      },
+      {
+        caption: "Tender Stillness · न्यानो माया",
+        tag: "Devotion",
+        location: "Close To Heart",
+        note: "Even in complete silence, my heart is whispering how deeply I adore you — तिमी नै मेरो सबथोक हौ।",
+        image: "https://res.cloudinary.com/lyqmfktl/image/upload/v1795948853/WhatsApp_Image_2026-11-29_at_16.20.39_1.jpg",
+        layout: ""
+      },
+      {
+        caption: "मुटुको धड्कन · Heartbeat",
+        tag: "Us",
+        location: "Side By Side",
+        note: "तिमी मेरो मुटुको धड्कन हौ; standing beside you is where my soul feels most alive.",
+        image: "https://res.cloudinary.com/lyqmfktl/image/upload/v1795948853/WhatsApp_Image_2026-11-29_at_16.20.40_2.jpg",
+        layout: ""
+      },
+      {
+        caption: "Endless Skies · अनन्त माया",
+        tag: "Romance",
+        location: "Together Always",
+        note: "आकाश जति नै विशाल भए पनि मेरो माया तिमीमाथि अझै गहिरो छ — I love you beyond measure.",
+        image: "https://res.cloudinary.com/lyqmfktl/image/upload/v1795948853/WhatsApp_Image_2026-11-29_at_16.20.41.jpg",
+        layout: "span-wide"
+      },
+      {
+        caption: "मायालु साँझ · Velvet Dusk",
+        tag: "Romance",
+        location: "Twilight Glow",
+        note: "गोधुलीको उज्यालोमा पनि म तिमीलाई नै देख्छु — every twilight feels softer because I love you.",
+        image: "https://res.cloudinary.com/lyqmfktl/image/upload/v1795948853/WhatsApp_Image_2026-11-29_at_16.20.42_2.jpg",
+        layout: ""
+      },
+      {
+        caption: "Midnight Hearts · रातको माया",
+        tag: "Devotion",
+        location: "Under The Stars",
+        note: "जति रात ढल्दै जान्छ, मनमा तिम्रो माया त्यति नै गाढा हुन्छ — you are my favorite thought at night.",
+        image: "https://res.cloudinary.com/lyqmfktl/image/upload/v1795948852/WhatsApp_Image_2026-11-29_at_16.20.41_2.jpg",
+        layout: ""
+      },
+      {
+        caption: "तिम्रो हात · Forever Held",
+        tag: "Us",
+        location: "Holding You",
+        note: "तिम्रो हात समातेर जीवनभर हिँड्ने रहर छ — I never want to let go of what we have.",
+        image: "https://res.cloudinary.com/lyqmfktl/image/upload/v1795948852/WhatsApp_Image_2026-11-29_at_16.20.42.jpg",
+        layout: ""
+      },
+      {
+        caption: "मायालु नजर · Sweet Glance",
+        tag: "Devotion",
+        location: "Captured Love",
+        note: "तिमीले मलाई हेर्ने त्यो मायालु नजरमै म बारम्बार हराउँछु — my heart belongs to your smile.",
+        image: "https://res.cloudinary.com/lyqmfktl/image/upload/v1795948852/WhatsApp_Image_2026-11-29_at_16.20.41_1.jpg",
+        layout: "span-feature"
+      },
+      {
+        caption: "बिहानीको माया · Morning Love",
+        tag: "Romance",
+        location: "First Thought",
+        note: "हरेक बिहानीको पहिलो सोच तिमी नै हौ — waking up knowing I love you makes every day golden.",
+        image: "https://res.cloudinary.com/lyqmfktl/image/upload/v1795948852/WhatsApp_Image_2026-11-29_at_16.20.41_3.jpg",
+        layout: "span-feature"
+      },
+      {
+        caption: "मेरो सधैँको माया · Forever Mine",
+        tag: "Us",
+        location: "Always Yours",
+        note: "हिजो, आज र भोलि — मेरो हरेक माया, हरेक प्रार्थना तिमीमै समर्पित छ।",
+        image: "https://res.cloudinary.com/lyqmfktl/image/upload/v1795948852/WhatsApp_Image_2026-11-29_at_16.20.42_1.jpg",
+        layout: "span-wide"
+      }
+    ];
+
+    const notesDeck = [
+      {
+        tag: "नेपाली · गहिरो माया",
+        text: "तिमीलाई कति माया गर्छु भनेर नाप्ने कुनै तराजु छैन, तर मेरो हरेक सासमा तिम्रो नाम छ।"
+      },
+      {
+        tag: "English · True Love",
+        text: "If I had to choose all over again in a hundred lifetimes, my heart would still run straight to you."
+      },
+      {
+        tag: "नेपाली · मुटुको धड्कन",
+        text: "तिमी नजिक हुँदा मन ढुकढुकाउने र टाढा हुँदा झनै नजिक महसुस हुने यही नै साँचो माया हो।"
+      },
+      {
+        tag: "English · Endless Devotion",
+        text: "I love you not just for who you are, but for how my heart feels every time I think of you."
+      },
+      {
+        tag: "नेपाली · सधैँको साथ",
+        text: "जुनीजुनी सँगै रहने वाचा त गर्दिनँ, तर यो जुनीको हरेक पल तिमीलाई नै माया गरिरहनेछु।"
+      },
+      {
+        tag: "English · Soulmate",
+        text: "Every love song suddenly made sense the day my heart realized it was completely yours."
+      }
+    ];
+
+    let activeTag = "All";
+    let orderedMemories = [...memoriesData];
+    let visibleMemories = [...memoriesData];
+    let lightboxIdx = 0;
+    let spotlightIdx = 0;
+    let noteIdx = 0;
+    let toastTimer = null;
+    let userPaused = false;
+    let initialResetDone = false;
+
+    function showToast(text) {
+      const el = document.getElementById("whisper-toast");
+      el.textContent = text;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 3600);
+    }
+
+    function dropRosesFromTop() {
+      const layer = document.getElementById("rose-rain-layer");
+      const symbols = ["🌹", "🥀", "🌸", "🌹"];
+      const count = 30;
+
+      for (let i = 0; i < count; i++) {
+        const rose = document.createElement("span");
+        rose.className = "falling-rose";
+        rose.textContent = symbols[i % symbols.length];
+
+        const startX = Math.random() * 100;
+        const duration = (3.4 + Math.random() * 2.6).toFixed(2) + "s";
+        const delay = (i * 0.065 + Math.random() * 0.25).toFixed(2) + "s";
+        const size = (1.15 + Math.random() * 1.05).toFixed(2) + "rem";
+        const scale = (0.85 + Math.random() * 0.45).toFixed(2);
+        const swayMid = ((Math.random() - 0.5) * 110).toFixed(0) + "px";
+        const swayEnd = ((Math.random() - 0.5) * 140).toFixed(0) + "px";
+
+        rose.style.left = `${startX}vw`;
+        rose.style.fontSize = size;
+        rose.style.animationDuration = duration;
+        rose.style.animationDelay = delay;
+        rose.style.setProperty("--rose-scale", scale);
+        rose.style.setProperty("--sway-mid", swayMid);
+        rose.style.setProperty("--sway-end", swayEnd);
+
+        layer.appendChild(rose);
+
+        const totalMs = (parseFloat(duration) + parseFloat(delay)) * 1000 + 200;
+        setTimeout(() => rose.remove(), totalMs);
+      }
+
+      showToast("तिमीलाई मायाको गुलाफ — Roses for my love 🌹");
+    }
+
+    function initProductionChrome() {
+      const meter = document.getElementById("scroll-meter");
+      const toggleBtn = document.getElementById("menu-toggle");
+      const drawer = document.getElementById("mobile-drawer");
+      const topBtn = document.getElementById("back-to-top-btn");
+
+      window.addEventListener("scroll", () => {
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const progress = docHeight > 0 ? Math.min(100, (window.scrollY / docHeight) * 100) : 0;
+        meter.style.width = `${progress}%`;
+      }, { passive: true });
+
+      toggleBtn.addEventListener("click", () => {
+        const isOpen = !drawer.classList.contains("hidden");
+        drawer.classList.toggle("hidden", isOpen);
+        toggleBtn.setAttribute("aria-expanded", String(!isOpen));
+        toggleBtn.textContent = isOpen ? "☰" : "✕";
+      });
+
+      drawer.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", () => {
+          drawer.classList.add("hidden");
+          toggleBtn.setAttribute("aria-expanded", "false");
+          toggleBtn.textContent = "☰";
+        });
+      });
+
+      topBtn.addEventListener("click", () => {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    }
+
+    function initLocalAudio() {
+      const audio = document.getElementById("bg-audio");
+      const capsule = document.getElementById("audio-capsule");
+      const btn = document.getElementById("music-toggle-btn");
+      const icon = document.getElementById("music-icon");
+      const state = document.getElementById("capsule-state");
+
+      audio.src = coupleConfig.localAudioFile;
+      audio.volume = 0.7;
+      document.getElementById("capsule-title").textContent = coupleConfig.songTitle;
+
+      function sync(playing) {
+        capsule.classList.toggle("playing", playing);
+        icon.textContent = playing ? "❚❚" : "▶";
+        state.textContent = playing ? "Now Playing" : "Tap to Play";
+      }
+
+      function resetToStartOnce() {
+        if (!initialResetDone) {
+          audio.currentTime = 0;
+          initialResetDone = true;
+        }
+      }
+
+      async function startPlayback(fromBeginning = false, feedback = false) {
+        try {
+          if (fromBeginning) {
+            audio.currentTime = 0;
+          }
+          await audio.play();
+          userPaused = false;
+          sync(true);
+          if (feedback) showToast("Soundtrack playing ♪");
+          return true;
+        } catch {
+          sync(false);
+          return false;
+        }
+      }
+
+      audio.addEventListener("loadedmetadata", resetToStartOnce, { once: true });
+
+      startPlayback(true, false);
+
+      const unlockOnInteraction = async () => {
+        if (userPaused) return;
+        if (audio.paused) {
+          const started = await startPlayback(false, false);
+          if (started) {
+            document.removeEventListener("pointerdown", unlockOnInteraction);
+            document.removeEventListener("keydown", unlockOnInteraction);
+          }
+        } else {
+          document.removeEventListener("pointerdown", unlockOnInteraction);
+          document.removeEventListener("keydown", unlockOnInteraction);
+        }
+      };
+
+      document.addEventListener("pointerdown", unlockOnInteraction, { passive: true });
+      document.addEventListener("keydown", unlockOnInteraction);
+
+      btn.addEventListener("click", async (e) => {
+        e.stopPropagation();
+        if (audio.paused) {
+          await startPlayback(false, true);
+        } else {
+          audio.pause();
+          userPaused = true;
+          sync(false);
+          showToast("Soundtrack paused");
+        }
+      });
+
+      audio.addEventListener("play", () => sync(true));
+      audio.addEventListener("pause", () => sync(false));
+      audio.addEventListener("error", () => {
+        sync(false);
+        showToast("Check that music.mp3 is in your folder & open via Live Server");
+      });
+    }
+
+    function initStarfield() {
+      const canvas = document.getElementById("star-canvas");
+      const ctx = canvas.getContext("2d");
+      let stars = [];
+
+      function resize() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        const count = Math.min(140, Math.floor((canvas.width * canvas.height) / 11000));
+        stars = Array.from({ length: count }, () => ({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          r: Math.random() * 1.4 + 0.3,
+          alpha: Math.random(),
+          speed: Math.random() * 0.015 + 0.004,
+          drift: (Math.random() - 0.5) * 0.12
+        }));
+      }
+
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        stars.forEach((s) => {
+          s.alpha += s.speed;
+          s.y -= 0.08;
+          s.x += s.drift;
+          if (s.y < 0) s.y = canvas.height;
+          if (s.x < 0) s.x = canvas.width;
+          if (s.x > canvas.width) s.x = 0;
+
+          const opacity = 0.25 + Math.abs(Math.sin(s.alpha)) * 0.65;
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(255, 232, 240, ${opacity})`;
+          ctx.fill();
+        });
+        requestAnimationFrame(draw);
+      }
+
+      resize();
+      draw();
+      window.addEventListener("resize", resize);
+    }
+
+    function initCursorAura() {
+      const aura = document.getElementById("cursor-aura");
+      window.addEventListener("pointermove", (e) => {
+        aura.style.left = `${e.clientX}px`;
+        aura.style.top = `${e.clientY}px`;
+      }, { passive: true });
+    }
+
+    // function startLiveClock() {
+    //   const start = new Date(coupleConfig.startDate).getTime();
+
+    //   function update() {
+    //     const diff = Math.max(0, Date.now() - start);
+    //     const days = Math.floor(diff / 86400000);
+    //     const hours = Math.floor((diff / 3600000) % 24);
+    //     const mins = Math.floor((diff / 60000) % 60);
+    //     const secs = Math.floor((diff / 1000) % 60);
+
+    //     document.getElementById("t-days").textContent = days.toLocaleString();
+    //     document.getElementById("t-hours").textContent = String(hours).padStart(2, "0");
+    //     document.getElementById("t-mins").textContent = String(mins).padStart(2, "0");
+    //     document.getElementById("t-secs").textContent = String(secs).padStart(2, "0");
+    //   }
+
+    //   update();
+    //   setInterval(update, 1000);
+    // }
+    function startLiveClock() {
+      const initialOffsetMs = ((1013 * 24) + 16) * 3600 * 1000;
+      const effectiveStart = Date.now() - initialOffsetMs;
+
+      function update() {
+        const diff = Math.max(0, Date.now() - effectiveStart);
+        const days = Math.floor(diff / 86400000);
+        const hours = Math.floor((diff / 3600000) % 24);
+        const mins = Math.floor((diff / 60000) % 60);
+        const secs = Math.floor((diff / 1000) % 60);
+
+        document.getElementById("t-days").textContent = String(days);
+        document.getElementById("t-hours").textContent = String(hours).padStart(2, "0");
+        document.getElementById("t-mins").textContent = String(mins).padStart(2, "0");
+        document.getElementById("t-secs").textContent = String(secs).padStart(2, "0");
+      }
+
+      update();
+      setInterval(update, 1000);
+    }
+
+    function initHeroSpotlight() {
+      const card = document.getElementById("spotlight-card");
+      const img = document.getElementById("spotlight-img");
+      const title = document.getElementById("spotlight-title");
+
+      function renderSpot() {
+        const item = memoriesData[spotlightIdx];
+        img.src = optimizeImageUrl(item.image);
+        title.textContent = item.caption;
+      }
+
+      renderSpot();
+
+      card.addEventListener("mousemove", (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        card.style.transform = `rotateY(${x * 16}deg) rotateX(${-y * 16}deg)`;
+      });
+
+      card.addEventListener("mouseleave", () => {
+        card.style.transform = "rotateY(0deg) rotateX(0deg)";
+      });
+
+      card.addEventListener("click", () => {
+        spotlightIdx = (spotlightIdx + 1) % memoriesData.length;
+        renderSpot();
+      });
+
+      document.getElementById("her-name").textContent = coupleConfig.herName;
+      document.getElementById("hero-lyric-btn").addEventListener("click", () => {
+        showToast(coupleConfig.songLyric);
+      });
+      document.getElementById("flowers-btn").addEventListener("click", dropRosesFromTop);
+    }
+
+    function renderFilters() {
+      const bar = document.getElementById("filter-bar");
+      const tags = ["All", ...new Set(memoriesData.map((m) => m.tag))];
+      bar.innerHTML = "";
+
+      tags.forEach((tag) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `chip-btn ${tag === activeTag ? "active" : ""}`;
+        btn.textContent = tag;
+        btn.addEventListener("click", () => {
+          activeTag = tag;
+          renderFilters();
+          renderBento();
+        });
+        bar.appendChild(btn);
+      });
+    }
+
+    function renderBento() {
+      const grid = document.getElementById("art-bento");
+      visibleMemories =
+        activeTag === "All"
+          ? [...orderedMemories]
+          : orderedMemories.filter((m) => m.tag === activeTag);
+
+      grid.innerHTML = "";
+
+      visibleMemories.forEach((item, idx) => {
+        const tile = document.createElement("article");
+        tile.className = `art-tile ${activeTag === "All" ? item.layout : ""}`;
+
+        tile.innerHTML = `
+          <img src="${optimizeImageUrl(item.image)}" alt="${item.caption}" loading="lazy" />
+          <div class="art-overlay">
+            <div class="art-top-row">
+              <span class="art-pill">${item.tag} · ${item.location}</span>
+              <button class="art-expand" type="button" aria-label="View full photo">⤢</button>
+            </div>
+            <div class="art-bottom">
+              <h3 class="art-title">${item.caption}</h3>
+              <p class="art-whisper">${item.note}</p>
+            </div>
+          </div>
+        `;
+
+        tile.addEventListener("click", () => openLightbox(idx));
+        grid.appendChild(tile);
+      });
+    }
+
+    function initShuffleGrid() {
+      document.getElementById("shuffle-grid-btn").addEventListener("click", () => {
+        for (let i = orderedMemories.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [orderedMemories[i], orderedMemories[j]] = [orderedMemories[j], orderedMemories[i]];
+        }
+        renderBento();
+        showToast("Constellation rearranged ♥");
+      });
+    }
+
+    function openLightbox(idx) {
+      if (!visibleMemories.length) return;
+      lightboxIdx = (idx + visibleMemories.length) % visibleMemories.length;
+      const item = visibleMemories[lightboxIdx];
+
+      document.getElementById("lightbox-img").src = optimizeImageUrl(item.image);
+      document.getElementById("lightbox-title").textContent = item.caption;
+      document.getElementById("lightbox-note").textContent = `${item.location} — “${item.note}”`;
+      document.getElementById("lightbox").classList.remove("hidden");
+    }
+
+    function initLightbox() {
+      const box = document.getElementById("lightbox");
+      document.getElementById("lb-close").addEventListener("click", () => box.classList.add("hidden"));
+      document.getElementById("lb-prev").addEventListener("click", () => openLightbox(lightboxIdx - 1));
+      document.getElementById("lb-next").addEventListener("click", () => openLightbox(lightboxIdx + 1));
+      box.addEventListener("click", (e) => {
+        if (e.target === box) box.classList.add("hidden");
+      });
+      document.addEventListener("keydown", (e) => {
+        if (box.classList.contains("hidden")) return;
+        if (e.key === "Escape") box.classList.add("hidden");
+        if (e.key === "ArrowLeft") openLightbox(lightboxIdx - 1);
+        if (e.key === "ArrowRight") openLightbox(lightboxIdx + 1);
+      });
+    }
+
+    function initNotesDeck() {
+      const tagEl = document.getElementById("note-tag");
+      const quoteEl = document.getElementById("note-quote");
+
+      function render() {
+        tagEl.textContent = notesDeck[noteIdx].tag;
+        quoteEl.textContent = `“${notesDeck[noteIdx].text}”`;
+      }
+
+      render();
+
+      document.getElementById("prev-note-btn").addEventListener("click", () => {
+        noteIdx = (noteIdx - 1 + notesDeck.length) % notesDeck.length;
+        render();
+      });
+
+      document.getElementById("next-note-btn").addEventListener("click", () => {
+        noteIdx = (noteIdx + 1) % notesDeck.length;
+        render();
+      });
+
+      document.getElementById("shuffle-note-btn").addEventListener("click", () => {
+        let next = noteIdx;
+        while (next === noteIdx && notesDeck.length > 1) {
+          next = Math.floor(Math.random() * notesDeck.length);
+        }
+        noteIdx = next;
+        render();
+      });
+    }
+
+    function initLetter() {
+      const openBtn = document.getElementById("open-letter-btn");
+      const closeBtn = document.getElementById("close-letter-btn");
+      const card = document.getElementById("letter-card");
+
+      document.getElementById("letter-title").textContent = coupleConfig.letterTitle;
+      document.getElementById("letter-signoff").textContent = coupleConfig.letterSignOff;
+
+      const body = document.getElementById("letter-body");
+      coupleConfig.letterBody.forEach((text) => {
+        const p = document.createElement("p");
+        p.textContent = text;
+        body.appendChild(p);
+      });
+
+      openBtn.addEventListener("click", () => {
+        openBtn.classList.add("hidden");
+        card.classList.remove("hidden");
+      });
+
+      closeBtn.addEventListener("click", () => {
+        card.classList.add("hidden");
+        openBtn.classList.remove("hidden");
+      });
+    }
+
+    initProductionChrome();
+    initStarfield();
+    initCursorAura();
+    startLiveClock();
+    initHeroSpotlight();
+    renderFilters();
+    renderBento();
+    initShuffleGrid();
+    initLightbox();
+    initNotesDeck();
+    initLetter();
+    initLocalAudio();
+  </script>
+</body>
+</html>
